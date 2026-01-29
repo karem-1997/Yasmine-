@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من ندى لأغلى ياسمين ❤️🌙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@1,700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #ffd700; --teal: #008080; --glass: rgba(255, 255, 255, 0.05); }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow-x: hidden; background: #001f1f; font-family: 'Cairo', sans-serif; color: #fff; }
+        
+        /* واجهة الدخول الملكية */
+        #welcome-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #004d4d 0%, #000 100%);
+            z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .welcome-msg { font-family: 'Amiri', serif; font-size: 2.2rem; text-align: center; margin-bottom: 30px; text-shadow: 0 0 15px var(--gold); padding: 0 20px; }
+        .yasmin-btn {
+            background: none; border: 3px solid var(--gold); color: var(--gold);
+            padding: 15px 50px; font-size: 2rem; font-weight: 900; border-radius: 20px;
+            cursor: pointer; transition: 0.5s; box-shadow: 0 0 20px var(--gold);
+        }
+        .yasmin-btn:hover { background: var(--gold); color: #000; transform: scale(1.1) rotate(-3deg); }
+
+        #main-content { display: none; opacity: 0; transition: opacity 1.5s ease; padding-bottom: 60px; }
+        .container { padding: 40px 20px; text-align: center; }
+        .headline { font-size: 2.5rem; font-weight: 900; color: var(--gold); text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+
+        /* العداد */
+        .timer-grid { display: flex; justify-content: center; gap: 10px; margin: 30px auto; }
+        .timer-box { background: var(--glass); backdrop-filter: blur(15px); border: 1px solid var(--gold); border-radius: 50%; width: 80px; height: 80px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 0 15px var(--gold); }
+        .timer-box span { font-size: 1.5rem; font-weight: 900; color: #fff; }
+
+        /* الأيقونات */
+        .grid-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 420px; margin: 30px auto; position: relative; }
+        .icon-btn { background: var(--glass); border: 2px solid var(--gold); border-radius: 50px 0 50px 0; padding: 25px; cursor: pointer; transition: 0.4s; backdrop-filter: blur(10px); }
+        .icon-btn:hover { border-radius: 0 50px 0 50px; background: rgba(255, 215, 0, 0.1); transform: scale(1.05); }
+        .icon-btn span { font-size: 3rem; display: block; }
+
+        .letter-box { background: rgba(0, 128, 128, 0.2); border-radius: 20px; padding: 30px; margin: 40px auto; max-width: 550px; border-left: 5px solid var(--gold); font-size: 1.2rem; line-height: 2; }
+        
+        /* النجوم المتساقطة */
+        .star { position: fixed; top: -20px; color: var(--gold); font-size: 12px; z-index: 1; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
+
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 999; backdrop-filter: blur(10px); }
+        #msgPopup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; width: 85%; max-width: 400px; }
+        .card-inner { background: #001f1f; color: #fff; padding: 40px; border-radius: 25px; border: 4px solid var(--gold); text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <div class="welcome-msg">إلى "ياسمينة" قلبي.. <br> رمضان أحلى وأنتي منورة عيلتنا ❤️🌙</div>
+        <button class="yasmin-btn" onclick="startYasmin()">ادخلي يا ياسمين</button>
+        <p style="margin-top: 15px; color: var(--gold); animation: pulse 1s infinite;">دوسي هنا يا برنسيسة 👇</p>
+    </div>
+
+    <div id="main-content">
+        <div class="container">
+            <h1 class="headline">يا ياسمين رمضان مبيحلاش غير بيكي 🌸🌙</h1>
+            <p style="font-size: 1.3rem;">أختي اللي مفيش منها اتنين، رمضانك مبارك ✨</p>
+
+            <div class="timer-grid">
+                <div class="timer-box"><span id="days">00</span>يوم</div>
+                <div class="timer-box"><span id="hours">00</span>ساعة</div>
+                <div class="timer-box"><span id="mins">00</span>دقيقة</div>
+                <div class="timer-box"><span id="secs">00</span>ثانية</div>
+            </div>
+
+            <div class="grid-layout">
+                <div class="icon-btn" onclick="pop(1)"><span>😴</span><p>نوم ياسمين</p></div>
+                <div class="icon-btn" onclick="pop(2)"><span>🥘</span><p>صينية الكنافة</p></div>
+                <div class="icon-btn" onclick="pop(3)"><span>🕯️</span><p>هدوء رمضان</p></div>
+                <div class="icon-btn" onclick="pop(4)"><span>🎁</span><p>دعوة ليكي</p></div>
+            </div>
+
+            <div class="letter-box">
+                يا ياسمين، رمضان السنة دي غير عشان هنقضيه سوا بضحكنا وهزارنا. يا رب السنة دي تكون فاتحة خير عليكي وتوصلي لكل اللي بتتمنيه. أنتِ مش بس أختي، أنتِ سند ليا. رمضان كريم يا أحلى ياسو!
+            </div>
+
+            <footer style="font-size: 1.8rem; color: var(--gold); font-weight: 900; letter-spacing: 2px;">بكل الحب: نــدى ❤️</footer>
+        </div>
+    </div>
+
+    <audio id="yasminAudio" loop>
+        <source src="https://archive.org/download/MarhabYaRmadan/Marhab%20Ya%20Rmadan.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="overlay" onclick="unpop()"></div>
+    <div id="msgPopup">
+        <div class="card-inner">
+            <h2 id="msgTitle" style="color: var(--gold); font-family: 'Amiri';"></h2>
+            <p id="msgBody" style="font-size: 1.2rem; line-height: 1.6;"></p>
+            <button onclick="unpop()" style="margin-top: 20px; background: var(--gold); color: #000; border: none; padding: 12px 30px; border-radius: 10px; font-weight: 900; cursor: pointer;">ماشي يا نودي ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        function startYasmin() {
+            document.getElementById('yasminAudio').play().catch(e => console.log("Audio play deferred"));
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            setTimeout(() => { document.getElementById('main-content').style.opacity = '1'; }, 100);
+            setInterval(createStar, 250);
+        }
+
+        function createStar() {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.innerHTML = '✨';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 6000);
+        }
+
+        const content = {
+            1: ["أهم طقس في رمضان", "ياسمين يا جماعة بتنام قبل الفجر وتصحى قبل المغرب بـ 5 دقايق.. نوم العوافي يا حبيبتي 😂"],
+            2: ["خناقة الحلويات", "عارفة إنك بتستني الكنافة أكتر من الفطار نفسه، بس المرة دي أنا اللي هاكل القطعة الأخيرة!"],
+            3: ["الروقان", "رمضان معاكي هدوء وضحك من القلب، ربنا ما يحرمني من وجودك يا ياسو."],
+            4: ["دعوة لياسمين", "يا رب رمضان ده يجبر بخاطرك ويسعد قلبك ويحققلك كل أحلامك يا أجدع أخت."]
+        };
+
+        function pop(id) {
+            document.getElementById('msgTitle').innerText = content[id][0];
+            document.getElementById('msgBody').innerText = content[id][1];
+            document.getElementById('msgPopup').style.display = 'block';
+            document.querySelector('.overlay').style.display = 'block';
+        }
+
+        function unpop() {
+            document.getElementById('msgPopup').style.display = 'none';
+            document.querySelector('.overlay').style.display = 'none';
+        }
+
+        const deadline = new Date('February 18, 2026 00:00:00').getTime();
+        setInterval(() => {
+            const gap = deadline - new Date().getTime();
+            document.getElementById('days').innerText = Math.floor(gap / 86400000);
+            document.getElementById('hours').innerText = Math.floor((gap % 86400000) / 3600000);
+            document.getElementById('mins').innerText = Math.floor((gap % 3600000) / 60000);
+            document.getElementById('secs').innerText = Math.floor((gap % 60000) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
+
